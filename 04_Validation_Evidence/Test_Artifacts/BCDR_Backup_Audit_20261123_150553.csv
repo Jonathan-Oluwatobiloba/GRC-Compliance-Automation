@@ -1,0 +1,6 @@
+﻿audit_timestamp,asset_name,status,finding
+2026-11-23 15:05:53,Customer Database,PASS,PASS: At least 3 backup copies maintained.
+2026-11-23 15:05:53,Customer Database,PASS,PASS: At least 2 storage types maintained.
+2026-11-23 15:05:53,Customer Database,PASS,PASS: Offline or immutable backup documented.
+2026-11-23 15:05:53,Customer Database,REVIEW,REVIEW: Actual RPO evidence missing for Customer Database.
+2026-11-23 15:05:53,Customer Database,REVIEW,REVIEW: Actual RTO evidence missing for Customer Database.

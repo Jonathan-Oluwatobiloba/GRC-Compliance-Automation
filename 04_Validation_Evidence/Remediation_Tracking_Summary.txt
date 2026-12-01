@@ -1,23 +1,30 @@
 GRC REMEDIATION TRACKING SUMMARY
 ================================
-Total findings: 8
+Total findings: 14
 
 Status breakdown:
 Open: 7
-Under Review: 1
+Under Review: 7
 
 Priority breakdown:
 Critical: 1
 High: 5
 Medium: 1
+Pending Assessment: 6
 Review: 1
 
-Outstanding findings: 8
+Outstanding findings: 14
 Outstanding Critical/High findings: 6
-Overdue findings: 1
+Overdue findings: 7
 
 Overdue finding details:
+BCDR-001 | Customer Database | Deadline: 2026-11-25
 BCDR-002 | Security Monitoring and Logging | Deadline: 2026-11-17
+DP-001 | Payment Processing System | Deadline: 2026-11-20
+DP-002 | Employee Records | Deadline: 2026-11-25
+DP-003 | Cloud Analytics Platform | Deadline: 2026-11-27
+DP-004 | Cloud Analytics Platform | Deadline: 2026-11-27
+DP-005 | Public Website | Deadline: 2026-11-30
 
 Outstanding Critical/High details:
 BCDR-001 | Customer Database | High | Open

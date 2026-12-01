@@ -11,5 +11,10 @@
     "legal_regulatory_compliance": 4,
     "encryption_at_rest": false,
     "dpa_signed": false,
-    "unapproved_cross_border_transfer": false
+    "unapproved_cross_border_transfer": false,
+    "data_origin_country": "Nigeria",
+    "data_categories": ["PII", "SPD"],
+    "processing_country": "United States",
+    "transfer_safeguards_documented": false,
+    "encryption_in_transit": false
 }

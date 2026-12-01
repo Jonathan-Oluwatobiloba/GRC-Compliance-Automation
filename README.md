@@ -1,4 +1,4 @@
-﻿\# GRC Compliance Automation
+# GRC Compliance Automation
 
 
 
@@ -51,6 +51,8 @@ This project demonstrates how Python-based automation can support third-party ri
 - AI Privacy and Acceptable Use Controls.
 
 - Alignment with the NIST AI Risk Management Framework and Nigeria Data Protection Act (NDPA).
+- These are governance documentation deliverables, not an automated AI governance engine.
+- The Enterprise AI Governance Policy and AI Privacy and Acceptable Use Controls remain pending formal management approval.
 
 
 
@@ -62,10 +64,10 @@ The project includes demonstration vendor profiles, generated audit outputs, com
 
 ## Project Structure
 
-- `01_TPRM_Engine/` â€” vendor risk scoring engine and vendor profiles.
-- `02_Compliance_Auditor/` â€” compliance and backup audit scripts and test data.
-- `03_AI_Governance/` â€” AI governance and privacy policy documents.
-- `04_Validation_Evidence/` â€” audit exports, validation results, and evidence.
+- `01_TPRM_Engine/` — vendor risk scoring engine and vendor profiles.
+- `02_Compliance_Auditor/` — compliance and backup audit scripts and test data.
+- `03_AI_Governance/` — AI governance and privacy policy documents.
+- `04_Validation_Evidence/` — audit exports, validation results, and evidence.
 
 
 
@@ -148,4 +150,3 @@ Developed three governance documents:
 The documents address the NIST AI Risk Management Framework and Nigeria Data Protection Act (NDPA).
 
 **Disclaimer:** All assessment results are based on demonstration data and are not evidence of an actual organisation's regulatory compliance.
-
