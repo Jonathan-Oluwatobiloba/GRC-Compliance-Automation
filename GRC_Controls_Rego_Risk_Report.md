@@ -2,7 +2,7 @@
 
 **Project:** GRC Compliance Automation | **Date:** 3 December 2026
 **Repository:** https://github.com/Jonathan-Oluwatobiloba/GRC-Compliance-Automation
-**Branch:** `controls-rego-risk`, built on `main` commit `0ab1795`. *Not yet pushed at the time of writing; GitHub Actions has not run it.*
+**Branch:** `controls-rego-risk`, built on `main` commit `0ab1795`. The terminal output in section 8 is from a local run; see the repository's Actions tab for GitHub results.
 
 ## 1. Summary
 
