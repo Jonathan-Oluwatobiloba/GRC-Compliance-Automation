@@ -1,0 +1,144 @@
+# Framework catalogue used for gap analysis. Titles are short labels, not the standard's text.
+# NDPA headings: Nigeria Data Protection Act 2023, sections 24-44 (processing duties, rights,
+# security, breaches, transfers, registration). NIST: AI RMF 1.0 categories (paraphrased).
+# in_scope = ISO controls this project's subject matter would reasonably be expected to test.
+# It is a project judgement, NOT a Statement of Applicability.
+iso27001_2022:
+  "A.5.1": Policies for information security
+  "A.5.2": Information security roles and responsibilities
+  "A.5.3": Segregation of duties
+  "A.5.4": Management responsibilities
+  "A.5.5": Contact with authorities
+  "A.5.6": Contact with special interest groups
+  "A.5.7": Threat intelligence
+  "A.5.8": Information security in project management
+  "A.5.9": Inventory of information and other associated assets
+  "A.5.10": Acceptable use of information and other associated assets
+  "A.5.11": Return of assets
+  "A.5.12": Classification of information
+  "A.5.13": Labelling of information
+  "A.5.14": Information transfer
+  "A.5.15": Access control
+  "A.5.16": Identity management
+  "A.5.17": Authentication information
+  "A.5.18": Access rights
+  "A.5.19": Information security in supplier relationships
+  "A.5.20": Addressing information security within supplier agreements
+  "A.5.21": Managing information security in the ICT supply chain
+  "A.5.22": Monitoring, review and change management of supplier services
+  "A.5.23": Information security for use of cloud services
+  "A.5.24": Incident management planning and preparation
+  "A.5.25": Assessment and decision on information security events
+  "A.5.26": Response to information security incidents
+  "A.5.27": Learning from information security incidents
+  "A.5.28": Collection of evidence
+  "A.5.29": Information security during disruption
+  "A.5.30": ICT readiness for business continuity
+  "A.5.31": Legal, statutory, regulatory and contractual requirements
+  "A.5.32": Intellectual property rights
+  "A.5.33": Protection of records
+  "A.5.34": Privacy and protection of PII
+  "A.5.35": Independent review of information security
+  "A.5.36": Compliance with policies, rules and standards
+  "A.5.37": Documented operating procedures
+  "A.6.1": Screening
+  "A.6.2": Terms and conditions of employment
+  "A.6.3": Information security awareness, education and training
+  "A.6.4": Disciplinary process
+  "A.6.5": Responsibilities after termination or change of employment
+  "A.6.6": Confidentiality or non-disclosure agreements
+  "A.6.7": Remote working
+  "A.6.8": Information security event reporting
+  "A.7.1": Physical security perimeters
+  "A.7.2": Physical entry
+  "A.7.3": Securing offices, rooms and facilities
+  "A.7.4": Physical security monitoring
+  "A.7.5": Protecting against physical and environmental threats
+  "A.7.6": Working in secure areas
+  "A.7.7": Clear desk and clear screen
+  "A.7.8": Equipment siting and protection
+  "A.7.9": Security of assets off-premises
+  "A.7.10": Storage media
+  "A.7.11": Supporting utilities
+  "A.7.12": Cabling security
+  "A.7.13": Equipment maintenance
+  "A.7.14": Secure disposal or re-use of equipment
+  "A.8.1": User endpoint devices
+  "A.8.2": Privileged access rights
+  "A.8.3": Information access restriction
+  "A.8.4": Access to source code
+  "A.8.5": Secure authentication
+  "A.8.6": Capacity management
+  "A.8.7": Protection against malware
+  "A.8.8": Management of technical vulnerabilities
+  "A.8.9": Configuration management
+  "A.8.10": Information deletion
+  "A.8.11": Data masking
+  "A.8.12": Data leakage prevention
+  "A.8.13": Information backup
+  "A.8.14": Redundancy of information processing facilities
+  "A.8.15": Logging
+  "A.8.16": Monitoring activities
+  "A.8.17": Clock synchronization
+  "A.8.18": Use of privileged utility programs
+  "A.8.19": Installation of software on operational systems
+  "A.8.20": Networks security
+  "A.8.21": Security of network services
+  "A.8.22": Segregation of networks
+  "A.8.23": Web filtering
+  "A.8.24": Use of cryptography
+  "A.8.25": Secure development life cycle
+  "A.8.26": Application security requirements
+  "A.8.27": Secure system architecture and engineering principles
+  "A.8.28": Secure coding
+  "A.8.29": Security testing in development and acceptance
+  "A.8.30": Outsourced development
+  "A.8.31": Separation of development, test and production environments
+  "A.8.32": Change management
+  "A.8.33": Test information
+  "A.8.34": Protection of information systems during audit testing
+iso_in_scope: [A.5.1, A.5.2, A.5.9, A.5.10, A.5.12, A.5.14, A.5.15, A.5.18, A.5.19, A.5.20, A.5.21,
+  A.5.22, A.5.23, A.5.24, A.5.26, A.5.28, A.5.29, A.5.30, A.5.31, A.5.33, A.5.34, A.5.36, A.6.3,
+  A.6.8, A.8.2, A.8.3, A.8.5, A.8.10, A.8.11, A.8.12, A.8.13, A.8.14, A.8.15, A.8.16, A.8.24]
+ndpa_2023:
+  "s.24": Principles of personal data processing
+  "s.25": Lawful basis of personal data processing
+  "s.26": Consent
+  "s.27": Provision of information to the data subject
+  "s.28": Data privacy impact assessment
+  "s.29": Obligations of data controller and data processor
+  "s.30": Sensitive personal data
+  "s.31": Children or persons lacking legal capacity to consent
+  "s.32": Data Protection Officers
+  "s.33": Data protection compliance services
+  "s.34": Rights of a data subject
+  "s.35": Withdrawal of consent
+  "s.36": Right to object
+  "s.37": Automated decision making
+  "s.38": Data portability
+  "s.39": Security, integrity and confidentiality
+  "s.40": Personal data breaches
+  "s.41": Basis for cross-border transfer
+  "s.42": Adequacy of protection
+  "s.43": Other bases for transfer outside Nigeria
+  "s.44": Registration of controllers and processors of major importance
+nist_ai_rmf:
+  "GOVERN 1": Policies, processes and practices are in place and implemented
+  "GOVERN 2": Accountability structures, roles and training
+  "GOVERN 3": Workforce diversity, equity, inclusion and accessibility
+  "GOVERN 4": Culture that considers and communicates AI risk
+  "GOVERN 5": Engagement with relevant AI actors
+  "GOVERN 6": Third-party and supply-chain policies
+  "MAP 1": Context is established
+  "MAP 2": AI system is categorised
+  "MAP 3": Capabilities, usage, benefits and costs understood
+  "MAP 4": Risks mapped for all components including third party
+  "MAP 5": Impacts on people and society characterised
+  "MEASURE 1": Methods and metrics identified and applied
+  "MEASURE 2": Trustworthy characteristics evaluated
+  "MEASURE 3": Risks tracked over time
+  "MEASURE 4": Feedback on measurement efficacy
+  "MANAGE 1": Risks prioritised and responded to
+  "MANAGE 2": Benefit maximisation and impact minimisation strategies
+  "MANAGE 3": Third-party risks managed
+  "MANAGE 4": Response, recovery and communication plans monitored

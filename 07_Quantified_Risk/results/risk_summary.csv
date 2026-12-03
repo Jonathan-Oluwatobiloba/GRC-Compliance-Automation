@@ -1,0 +1,7 @@
+risk_id,name,prob_any_loss,mean_annual_loss_ngn_m,p95_annual_loss_ngn_m,p99_annual_loss_ngn_m,median_loss_if_any_ngn_m
+R1,DataBridge personal-data breach,0.2685,34.89,210.16,323.89,112.32
+R2,QuickServe late or poor incident handling,0.2411,5.09,32.68,58.02,15.20
+R3,Customer Database restore loses excess data,0.2519,6.44,34.70,56.57,22.06
+R4,Security logs destroyed with no immutable copy,0.1474,5.52,40.72,84.88,28.97
+R5,Public website unrecoverable with only two copies,0.0537,0.19,1.14,5.09,3.04
+PORTFOLIO,All five (assumed independent),0.6652,52.12,229.91,346.77,43.95

@@ -1,0 +1,7 @@
+# Keep evidence bytes identical on every OS so SHA-256 verification holds.
+04_Validation_Evidence/** -text
+# Generated artifacts are compared byte-for-byte in CI.
+05_Controls_Mapping/** text eol=lf
+07_Quantified_Risk/** text eol=lf
+07_Quantified_Risk/**/*.png binary
+08_Evidence_Integrity/** text eol=lf

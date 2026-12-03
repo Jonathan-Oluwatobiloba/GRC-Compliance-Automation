@@ -29,3 +29,39 @@ jobs:
 
       - name: Test AI governance scoring
         run: python -m unittest discover -s 03_AI_Governance -p "test_*.py"
+
+      # "if: !cancelled()" lets every check report even when an earlier one fails.
+      - name: Install Python dependencies
+        if: ${{ !cancelled() }}
+        run: pip install -r requirements.txt
+
+      - name: Install OPA
+        if: ${{ !cancelled() }}
+        uses: open-policy-agent/setup-opa@v2
+        with:
+          version: "1.23.0"
+
+      - name: Rego format, strict check and unit tests
+        if: ${{ !cancelled() }}
+        run: |
+          opa fmt --fail --list 06_Policy_as_Code/policy
+          opa check --strict 06_Policy_as_Code/policy
+          opa test 06_Policy_as_Code/policy -v
+
+      - name: Rego versus Python parity
+        if: ${{ !cancelled() }}
+        run: python 06_Policy_as_Code/parity_check.py
+
+      - name: Control map and traceability outputs are current
+        if: ${{ !cancelled() }}
+        run: python 05_Controls_Mapping/generate_traceability.py --check
+
+      - name: Verify evidence integrity
+        if: ${{ !cancelled() }}
+        run: python 08_Evidence_Integrity/evidence_manifest.py verify
+
+      - name: Test mapping, parity, simulation and manifest
+        if: ${{ !cancelled() }}
+        env:
+          REQUIRE_OPA: "1"
+        run: python -m unittest discover -s tests -v

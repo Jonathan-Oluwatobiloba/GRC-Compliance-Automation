@@ -1,0 +1,262 @@
+# Machine-readable control mapping.
+# kind: declared_input = code evaluates a declared value; attestation = code scores a human answer.
+# Neither kind independently verifies the control. A mapping means the check contributes
+# evidence toward the framework item; it does NOT mean the item is satisfied.
+# Mappings are the project author's judgement and need GRC / legal review.
+version: 1
+checks:
+- id: TPRM-01
+  area: TPRM override
+  title: Vendor encrypts sensitive data at rest
+  kind: declared_input
+  source: 01_TPRM_Engine/tprm_risk_engine.py
+  function: check_critical_overrides
+  code_marker: not encrypted at rest
+  maps:
+    iso27001_2022: [A.5.19, A.8.24]
+    ndpa_2023: [s.39]
+    nist_ai_rmf: []
+  limitation: Reads a Boolean in the vendor profile; no technical verification.
+- id: TPRM-02
+  area: TPRM override
+  title: Signed Data Processing Agreement exists
+  kind: declared_input
+  source: 01_TPRM_Engine/tprm_risk_engine.py
+  function: check_critical_overrides
+  code_marker: Data Processing Agreement is missing
+  maps:
+    iso27001_2022: [A.5.20]
+    ndpa_2023: [s.29]
+    nist_ai_rmf: []
+  limitation: Does not inspect the agreement or its clauses.
+- id: TPRM-03
+  area: TPRM override
+  title: Nigerian PII/SPD processed abroad has safeguards and TLS
+  kind: declared_input
+  source: 01_TPRM_Engine/tprm_risk_engine.py
+  function: check_critical_overrides
+  code_marker: processed outside approved
+  maps:
+    iso27001_2022: [A.5.14, A.5.34, A.8.24]
+    ndpa_2023: [s.39, s.41, s.43]
+    nist_ai_rmf: []
+  limitation: Approved adequacy list is empty; adequacy (s.42) is not assessed.
+- id: TPRM-04
+  area: TPRM override
+  title: No unapproved cross-border transfer
+  kind: declared_input
+  source: 01_TPRM_Engine/tprm_risk_engine.py
+  function: check_critical_overrides
+  code_marker: Unapproved cross-border data transfer
+  maps:
+    iso27001_2022: [A.5.14, A.5.19]
+    ndpa_2023: [s.41]
+    nist_ai_rmf: []
+  limitation: Relies on the assessor setting the flag.
+- id: DP-01
+  area: Data protection
+  title: Sensitive data encrypted at rest
+  kind: declared_input
+  source: 02_Compliance_Auditor/compliance_auditor.py
+  function: check_data_encryption
+  code_marker: Sensitive data is not encrypted at rest
+  rego: 06_Policy_as_Code/policy/data_protection.rego
+  maps:
+    iso27001_2022: [A.8.24]
+    ndpa_2023: [s.30, s.39]
+    nist_ai_rmf: []
+  limitation: CSV declaration; no configuration scan.
+- id: DP-02
+  area: Data protection
+  title: Data encrypted in transit
+  kind: declared_input
+  source: 02_Compliance_Auditor/compliance_auditor.py
+  function: check_data_encryption
+  code_marker: System is not encrypted in transit
+  rego: 06_Policy_as_Code/policy/data_protection.rego
+  maps:
+    iso27001_2022: [A.5.14, A.8.24]
+    ndpa_2023: [s.39]
+    nist_ai_rmf: []
+  limitation: Does not test protocol or cipher.
+- id: DP-03
+  area: Data protection
+  title: Cross-border transfer has documented safeguards
+  kind: declared_input
+  source: 02_Compliance_Auditor/compliance_auditor.py
+  function: check_cross_border_transfer
+  code_marker: lacks documented safeguards
+  rego: 06_Policy_as_Code/policy/data_protection.rego
+  maps:
+    iso27001_2022: [A.5.14, A.5.34]
+    ndpa_2023: [s.41, s.43]
+    nist_ai_rmf: []
+  limitation: Existence flag only; legal adequacy not judged.
+- id: DP-04
+  area: Data protection
+  title: Cross-border transfer has documented approval
+  kind: declared_input
+  source: 02_Compliance_Auditor/compliance_auditor.py
+  function: check_cross_border_transfer
+  code_marker: lacks documented approval
+  rego: 06_Policy_as_Code/policy/data_protection.rego
+  maps:
+    iso27001_2022: [A.5.14]
+    ndpa_2023: [s.41]
+    nist_ai_rmf: []
+  limitation: Approver and date are not checked.
+- id: DP-05
+  area: Data protection
+  title: Nigerian PII/SPD transfer abroad is safeguarded and encrypted
+  kind: declared_input
+  source: 02_Compliance_Auditor/compliance_auditor.py
+  function: check_nigerian_pii_spd_transfer
+  code_marker: processed outside Nigeria without
+  rego: 06_Policy_as_Code/policy/data_protection.rego
+  maps:
+    iso27001_2022: [A.5.14, A.5.34, A.8.24]
+    ndpa_2023: [s.39, s.41, s.43]
+    nist_ai_rmf: []
+  limitation: Skipped when handles_sensitive_data is false, even if categories include PII.
+- id: BCDR-01
+  area: BCDR
+  title: At least 3 backup copies
+  kind: declared_input
+  source: 02_Compliance_Auditor/compliance_auditor.py
+  function: check_backup_compliance
+  code_marker: Fewer than 3 backup copies
+  rego: 06_Policy_as_Code/policy/backup.rego
+  maps:
+    iso27001_2022: [A.8.13]
+    ndpa_2023: [s.39]
+    nist_ai_rmf: []
+  limitation: Count is declared; restores are not tested.
+- id: BCDR-02
+  area: BCDR
+  title: At least 2 storage types
+  kind: declared_input
+  source: 02_Compliance_Auditor/compliance_auditor.py
+  function: check_backup_compliance
+  code_marker: across 2 storage types
+  rego: 06_Policy_as_Code/policy/backup.rego
+  maps:
+    iso27001_2022: [A.8.13]
+    ndpa_2023: [s.39]
+    nist_ai_rmf: []
+  limitation: Storage types are counted, not identified.
+- id: BCDR-03
+  area: BCDR
+  title: Offline or immutable copy documented
+  kind: declared_input
+  source: 02_Compliance_Auditor/compliance_auditor.py
+  function: check_backup_compliance
+  code_marker: offline or immutable backup
+  rego: 06_Policy_as_Code/policy/backup.rego
+  maps:
+    iso27001_2022: [A.8.13, A.5.29]
+    ndpa_2023: [s.39]
+    nist_ai_rmf: []
+  limitation: Immutability is not technically verified.
+- id: BCDR-04
+  area: BCDR
+  title: Actual RPO within planning target
+  kind: declared_input
+  source: 02_Compliance_Auditor/compliance_auditor.py
+  function: check_backup_compliance
+  code_marker: minutes exceeds
+  rego: 06_Policy_as_Code/policy/backup.rego
+  maps:
+    iso27001_2022: [A.8.13, A.5.30]
+    ndpa_2023: [s.39]
+    nist_ai_rmf: []
+  limitation: Targets await BIA validation. RTO is not checked.
+- id: AI-01
+  area: AI governance
+  title: Governance questions Q1-Q5
+  kind: attestation
+  source: 03_AI_Governance/ai_risk_scoring.py
+  function: assess_ai_risk
+  code_marker: Yes requires supporting evidence
+  questions: [1, 2, 3, 4, 5]
+  maps:
+    iso27001_2022: [A.5.9, A.5.10]
+    ndpa_2023: []
+    nist_ai_rmf: [GOVERN 1, GOVERN 2, MAP 1]
+  limitation: Yes answers need non-empty evidence text; the evidence itself is not validated.
+- id: AI-02
+  area: AI governance
+  title: Data privacy questions Q7-Q15
+  kind: attestation
+  source: 03_AI_Governance/ai_risk_scoring.py
+  function: assess_ai_risk
+  code_marker: Yes requires supporting evidence
+  questions: [7, 8, 9, 10, 11, 12, 13, 14, 15]
+  maps:
+    iso27001_2022: [A.5.34, A.8.10, A.8.24]
+    ndpa_2023: [s.25, s.28, s.39, s.41]
+    nist_ai_rmf: [MAP 5, MEASURE 2]
+  limitation: Yes answers need non-empty evidence text; the evidence itself is not validated.
+- id: AI-03
+  area: AI governance
+  title: Training data and model integrity Q16-Q20
+  kind: attestation
+  source: 03_AI_Governance/ai_risk_scoring.py
+  function: assess_ai_risk
+  code_marker: Yes requires supporting evidence
+  questions: [16, 17, 18, 19, 20]
+  maps:
+    iso27001_2022: [A.5.32, A.8.32]
+    ndpa_2023: [s.24]
+    nist_ai_rmf: [MAP 4, MEASURE 2]
+  limitation: Yes answers need non-empty evidence text; the evidence itself is not validated.
+- id: AI-04
+  area: AI governance
+  title: Cybersecurity and prompt injection Q21-Q26
+  kind: attestation
+  source: 03_AI_Governance/ai_risk_scoring.py
+  function: assess_ai_risk
+  code_marker: Yes requires supporting evidence
+  questions: [21, 22, 23, 24, 25, 26]
+  maps:
+    iso27001_2022: [A.5.15, A.5.24, A.8.15]
+    ndpa_2023: [s.39]
+    nist_ai_rmf: [MEASURE 2, MANAGE 4]
+  limitation: Yes answers need non-empty evidence text; the evidence itself is not validated.
+- id: AI-05
+  area: AI governance
+  title: Fairness and human oversight Q27-Q31
+  kind: attestation
+  source: 03_AI_Governance/ai_risk_scoring.py
+  function: assess_ai_risk
+  code_marker: Yes requires supporting evidence
+  questions: [27, 28, 29, 30, 31]
+  maps:
+    iso27001_2022: []
+    ndpa_2023: [s.37]
+    nist_ai_rmf: [MEASURE 2, MAP 5]
+  limitation: Yes answers need non-empty evidence text; the evidence itself is not validated.
+- id: AI-06
+  area: AI governance
+  title: AI third-party questions Q32-Q36
+  kind: attestation
+  source: 03_AI_Governance/ai_risk_scoring.py
+  function: assess_ai_risk
+  code_marker: Yes requires supporting evidence
+  questions: [32, 33, 34, 35, 36]
+  maps:
+    iso27001_2022: [A.5.19, A.5.20, A.5.21]
+    ndpa_2023: [s.29]
+    nist_ai_rmf: [GOVERN 6, MANAGE 3]
+  limitation: Yes answers need non-empty evidence text; the evidence itself is not validated.
+- id: AI-07
+  area: AI governance
+  title: Critical finding blocks approval; score sets decision
+  kind: attestation
+  source: 03_AI_Governance/ai_risk_scoring.py
+  function: assess_ai_risk
+  code_marker: Rejected - critical finding
+  maps:
+    iso27001_2022: []
+    ndpa_2023: []
+    nist_ai_rmf: [MANAGE 1, MEASURE 1]
+  limitation: Critical findings are entered by the assessor.

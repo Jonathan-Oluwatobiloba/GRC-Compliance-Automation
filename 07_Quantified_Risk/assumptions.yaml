@@ -1,0 +1,73 @@
+# EVERY NUMBER IN THIS FILE IS AN ASSUMPTION chosen for demonstration.
+# None is measured data, vendor data, insurance data or a published benchmark.
+# Ranges are [minimum, most likely, maximum] of a PERT distribution.
+# Money is in millions of naira (NGN m). Horizon: one year.
+meta:
+  seed: 42
+  iterations: 100000
+  currency: NGN millions
+  perspective: Loss to the organisation (as data controller), not to the vendor.
+risks:
+  - id: R1
+    name: DataBridge personal-data breach
+    source: Vendor register - REJECTED (no encryption at rest, no DPA, unprotected US transfer)
+    applies_if: DataBridge is engaged, or already holds data, in its assessed state.
+    tef: {range: [0.2, 0.8, 2.0], basis: "ASSUMED incidents per year in which an attacker or error reaches the vendor environment"}
+    vulnerability: {range: [0.15, 0.35, 0.60], basis: "ASSUMED chance such an incident exposes data; set high because of no at-rest or transit encryption"}
+    primary:
+      - {name: Response and forensics, range: [10, 25, 80]}
+      - {name: Notification and customer support, range: [3, 10, 40]}
+    secondary:
+      probability: 0.50
+      components:
+        - {name: Regulatory penalty and legal costs, range: [10, 30, 200]}
+        - {name: Lost business, range: [5, 40, 250]}
+  - id: R2
+    name: QuickServe late or poor incident handling
+    source: Vendor register - CONDITIONAL APPROVAL (incident response rated 2 of 5)
+    applies_if: QuickServe is engaged before incident response is improved.
+    tef: {range: [0.2, 0.6, 1.5], basis: "ASSUMED vendor security incidents per year"}
+    vulnerability: {range: [0.20, 0.40, 0.70], basis: "ASSUMED chance an incident is handled late enough to cause material loss"}
+    primary:
+      - {name: Investigation and containment, range: [2, 8, 30]}
+    secondary:
+      probability: 0.30
+      components:
+        - {name: Late-notification regulatory and legal costs, range: [5, 15, 80]}
+  - id: R3
+    name: Customer Database restore loses excess data
+    source: BCDR finding - actual RPO 20 minutes against 15-minute target
+    applies_if: Current 20-minute RPO persists. Figures are the WHOLE restore event, not only the extra 5 minutes.
+    tef: {range: [0.1, 0.3, 1.0], basis: "ASSUMED events per year needing a database restore"}
+    vulnerability: {range: [0.50, 0.80, 0.95], basis: "ASSUMED chance the restore loses transactions of business value"}
+    primary:
+      - {name: Transaction reconstruction, range: [1, 5, 20]}
+      - {name: Downtime and lost revenue, range: [2, 8, 40]}
+    secondary:
+      probability: 0.15
+      components:
+        - {name: Customer remediation and disputes, range: [2, 10, 50]}
+  - id: R4
+    name: Security logs destroyed with no immutable copy
+    source: BCDR finding - Security Monitoring and Logging has no offline or immutable backup
+    applies_if: No immutable or offline copy exists.
+    tef: {range: [0.1, 0.25, 0.8], basis: "ASSUMED destructive or ransomware attacks per year"}
+    vulnerability: {range: [0.30, 0.50, 0.80], basis: "ASSUMED chance the attack also destroys log backups"}
+    primary:
+      - {name: Extended investigation and rebuild, range: [5, 15, 60]}
+    secondary:
+      probability: 0.35
+      components:
+        - {name: Costs from being unable to evidence breach scope, range: [5, 25, 120]}
+  - id: R5
+    name: Public website unrecoverable with only two copies
+    source: BCDR finding - Public Website has 2 backup copies, 3 required
+    applies_if: Only two copies are kept.
+    tef: {range: [0.2, 0.5, 1.5], basis: "ASSUMED website data-loss events per year"}
+    vulnerability: {range: [0.02, 0.08, 0.20], basis: "ASSUMED chance both copies are unusable at the same time"}
+    primary:
+      - {name: Rebuild effort, range: [0.5, 2, 8]}
+    secondary:
+      probability: 0.20
+      components:
+        - {name: Lost enquiries and reputation, range: [0.5, 2, 10]}
