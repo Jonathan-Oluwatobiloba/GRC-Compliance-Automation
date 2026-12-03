@@ -130,7 +130,7 @@ Three demonstration vendors were assessed:
 ### Data Protection Monitoring
 
 - 5 systems assessed.
-- 6 checks passed, 4 failed, and 1 required review.
+- 6 checks passed, 12 failed, and 4 required review.
 - Identified encryption and cross-border data transfer control weaknesses.
 
 ### Remediation Tracking

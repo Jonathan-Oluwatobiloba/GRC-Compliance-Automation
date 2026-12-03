@@ -1,4 +1,4 @@
-﻿# CONTINUOUS COMPLIANCE-AS-CODE & AI REGULATORY GOVERNANCE
+# CONTINUOUS COMPLIANCE-AS-CODE & AI REGULATORY GOVERNANCE
 
 ## Project Report
 
@@ -49,12 +49,12 @@ Directory: `01_TPRM_Engine`
 
 Main components:
 
-- `tprm_risk_engine.py` â€” vendor scoring and decision engine.
-- `vendor_profiles/vendor_a.json` â€” compliant demonstration vendor.
-- `vendor_profiles/vendor_b.json` â€” critical-risk override demonstration.
-- `vendor_profiles/vendor_c.json` â€” medium-risk demonstration.
-- `vendor_risk_register.csv` â€” generated vendor assessment register.
-- `audit_summary.md` â€” generated assessment summary.
+- `tprm_risk_engine.py` — vendor scoring and decision engine.
+- `vendor_profiles/vendor_a.json` — compliant demonstration vendor.
+- `vendor_profiles/vendor_b_override.json` — critical-risk override demonstration.
+- `vendor_profiles/vendor_c.json` — medium-risk demonstration.
+- `vendor_risk_register.csv` — generated vendor assessment register.
+- `audit_summary.md` — generated assessment summary.
 
 ### 3.2 Compliance-as-Code Auditor
 
@@ -62,9 +62,9 @@ Directory: `02_Compliance_Auditor`
 
 Main components:
 
-- `compliance_auditor.py` â€” automated compliance rules and audit execution.
-- `backup_manifest_test.csv` â€” backup configuration test data.
-- `data_protection_test.csv` â€” data protection test data.
+- `compliance_auditor.py` — automated compliance rules and audit execution.
+- `backup_manifest_test.csv` — backup configuration test data.
+- `data_protection_test.csv` — data protection test data.
 
 The auditor evaluates backup resilience, RPO requirements, encryption, cross-border transfers and remediation status.
 
@@ -383,7 +383,7 @@ The implementation provides a foundation for extending GRC activities towards co
 
 
 
-**Document Classification:** Internal â€” Governance and Compliance
+**Document Classification:** Internal — Governance and Compliance
 
 **Policy Owner:** Lead GRC \& Compliance Analyst
 
@@ -641,7 +641,7 @@ The organisation must:
 
 
 
-- Establish and document an appropriate lawful basis for each personal data processing activity, in accordance with Sections 24â€“26 of the NDPA.
+- Establish and document an appropriate lawful basis for each personal data processing activity, in accordance with Sections 24–26 of the NDPA.
 
 - Apply data minimisation, purpose limitation, transparency, accuracy and storage limitation.
 
