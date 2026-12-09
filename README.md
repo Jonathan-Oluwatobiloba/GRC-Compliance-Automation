@@ -95,7 +95,7 @@ All vendor profiles and assessment records are demonstration data created for th
 
 
 
-The current implementation uses JSON input and Python-based compliance checks. YAML support and OPA/Rego implementation are potential future enhancements.
+The current implementation uses JSON-based vendor and audit inputs, Python compliance checks, a structured regulatory control map, OPA/Rego policy evaluation with Python–OPA parity checks, FAIR-style Monte Carlo risk quantification, and SHA-256 evidence-integrity verification. These components are educational prototypes and should be reviewed, tested, and adapted before production use.
 
 
 

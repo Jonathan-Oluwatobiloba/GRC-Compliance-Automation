@@ -1,0 +1,6 @@
+﻿risk_id,risk_name,source,iterations,mean_annual_loss_ngn,95th_percentile_annual_loss_ngn,currency
+R01,Sensitive-data exposure,DataBridge Demonstration Ltd,10000,127498041.59,336982951.75,NGN
+R02,Cross-border personal-data exposure,DataBridge Demonstration Ltd,10000,43844783.54,156572168.08,NGN
+R03,Customer Database data-loss exposure,Customer Database,10000,6447997.95,39959189.59,NGN
+R04,Security Monitoring recovery exposure,Security Monitoring and Logging,10000,3716910.63,25206557.0,NGN
+R05,Public Website recovery exposure,Public Website,10000,2946570.19,17380976.11,NGN
