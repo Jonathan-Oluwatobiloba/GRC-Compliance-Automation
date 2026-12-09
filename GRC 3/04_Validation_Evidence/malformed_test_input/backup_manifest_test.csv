@@ -1,2 +1,0 @@
-asset_name,backup_copies,storage_types,offline_or_immutable_backup,actual_rpo_minutes,actual_rto_hours
-Test System,NaN,Infinity,true,NaN,Infinity

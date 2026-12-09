@@ -1,7 +1,0 @@
-system_name,handles_sensitive_data,encryption_at_rest,encryption_in_transit,cross_border_transfer,transfer_safeguards_documented,transfer_approved,data_origin_country,processing_country,data_categories
-Customer Database,true,true,true,false,false,false,Nigeria,Nigeria,PII|SPD
-Payment Processing System,true,true,false,true,true,true,Nigeria,United States,PII|SPD
-Employee Records,true,false,true,false,false,false,Nigeria,Nigeria,PII
-Cloud Analytics Platform,true,true,true,true,false,false,Nigeria,United States,PII|SPD
-Public Website,false,false,false,false,false,false,Nigeria,Nigeria,NONE
-DataBridge Demonstration System,true,false,false,true,false,false,Nigeria,United States,PII|SPD
