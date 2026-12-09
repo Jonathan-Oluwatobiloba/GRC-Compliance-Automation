@@ -1,0 +1,31 @@
+
+name: GRC Continuous Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test TPRM engine
+        run: python -m unittest discover -s 01_TPRM_Engine -p "test_*.py"
+
+      - name: Test compliance auditor
+        run: python -m unittest discover -s 02_Compliance_Auditor -p "test_*.py"
+
+      - name: Test AI governance scoring
+        run: python -m unittest discover -s 03_AI_Governance -p "test_*.py"
