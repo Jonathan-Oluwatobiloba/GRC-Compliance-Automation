@@ -1,0 +1,5 @@
+﻿Domain,System,Status,Finding
+Data Protection,Payment Processing System,REVIEW,REVIEW: Approved adequacy jurisdictions are not configured.
+Data Protection,Cloud Analytics Platform,REVIEW,REVIEW: Approved adequacy jurisdictions are not configured.
+Data Protection,Public Website,REVIEW,REVIEW: System is not identified as handling sensitive data.
+Data Protection,DataBridge Demonstration System,REVIEW,REVIEW: Approved adequacy jurisdictions are not configured.
