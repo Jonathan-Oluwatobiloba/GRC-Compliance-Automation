@@ -1,0 +1,84 @@
+{
+    "manifest_version": 1,
+    "hash_algorithm": "SHA-256",
+    "generated_utc": "2026-12-09T22:35:07.876831+00:00",
+    "project_root": "C:\\Users\\DELL\\Documents\\GRC_Compliance_Automation",
+    "file_count": 15,
+    "files": [
+        {
+            "path": "01_TPRM_Engine/vendor_risk_register.csv",
+            "size_bytes": 3131,
+            "sha256": "27d8cd8f77f6f689cfad00179689f2b3bb38883474029bd100ca3ab15778cf70"
+        },
+        {
+            "path": "04_Validation_Evidence/BCDR_Backup_Audit_20261201_065632.csv",
+            "size_bytes": 3342,
+            "sha256": "d5d7a24b0982796d7cfabc824a741c4160c6246dd591aa3e8640b4ec6321a96e"
+        },
+        {
+            "path": "04_Validation_Evidence/Data_Protection_Audit_Evidence.csv",
+            "size_bytes": 2511,
+            "sha256": "8354f3f6077f1bdc287acf3ccaf3e07cb6686f1b085720a4aedf252d97f6de91"
+        },
+        {
+            "path": "05_Control_Mapping/controls_map.yaml",
+            "size_bytes": 14202,
+            "sha256": "d1057e517ee07bde03eb23f392bc8f36f44d0eacede4b4d2e2af6e22412dc21f"
+        },
+        {
+            "path": "05_Control_Mapping/control_gap_report.md",
+            "size_bytes": 3617,
+            "sha256": "7d7fe50faeb4852d25ae1536ffb6119cb109e3e19d8a9a2894e8db26cb2da2ef"
+        },
+        {
+            "path": "05_Control_Mapping/control_traceability_matrix.csv",
+            "size_bytes": 6062,
+            "sha256": "60ab197bb160e279d9bf0e7b2ed818a04e5d265f793d2168d1d7690da290b83d"
+        },
+        {
+            "path": "05_Control_Mapping/control_traceability_matrix.md",
+            "size_bytes": 9347,
+            "sha256": "52afe34ee12350535b4266082f95cec770fe9718128d8c19b694fd5fe43c31b9"
+        },
+        {
+            "path": "06_OPA_Rego/grc_policies.rego",
+            "size_bytes": 11679,
+            "sha256": "18c142881855b68da21a7c24b0eda988c501afc07993290145e7fcaf1a550450"
+        },
+        {
+            "path": "06_OPA_Rego/grc_policies_test.rego",
+            "size_bytes": 15668,
+            "sha256": "18d3a6d20eb5a03e840351bd250014b80d79fbf93429c2c7d3786f9855318921"
+        },
+        {
+            "path": "06_OPA_Rego/parity_check.py",
+            "size_bytes": 8715,
+            "sha256": "b88899c1924909ef84726ea1bea874169eb49f4f0ce703c95202efd33536c9be"
+        },
+        {
+            "path": "07_FAIR_Risk_Quantification/fair_monte_carlo.py",
+            "size_bytes": 19392,
+            "sha256": "1905a5727879ab866d72b1ec025291a2735e2cf64c8d79a71b9f28bb5f48d034"
+        },
+        {
+            "path": "07_FAIR_Risk_Quantification/risk_model_assumptions.md",
+            "size_bytes": 4570,
+            "sha256": "5a01892a2bf656a59dbac8aab28ffdc25fa065d964866fee23741c9b215aa0e2"
+        },
+        {
+            "path": "07_FAIR_Risk_Quantification/risk_simulation_results.csv",
+            "size_bytes": 587,
+            "sha256": "382842d0d02578ffb15a81e153736490a4264c05757a8bf51bf9579a53edc281"
+        },
+        {
+            "path": "07_FAIR_Risk_Quantification/loss_exceedance.csv",
+            "size_bytes": 2974585,
+            "sha256": "6d149f9f4686dfe262ab4bc8473e312b31f2dc6d05fb35a947b068e74ee9bc6a"
+        },
+        {
+            "path": "07_FAIR_Risk_Quantification/loss_exceedance.png",
+            "size_bytes": 10863,
+            "sha256": "811000a19f6ac08417e18e02fcefd97b34cebd09dd222ac9ca34bba56c19508a"
+        }
+    ]
+}

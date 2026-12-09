@@ -3,30 +3,52 @@
 ## Project Report
 
 **Project:** GRC Automation and AI Regulatory Governance  
-**Prepared:** 19 November 2026  
+**Prepared:** 19 November 2026
+**Task 3 Update:** 9 December 2026
 **Project Folder:** GRC_Compliance_Automation
 
 ---
 
 ## 1. EXECUTIVE SUMMARY
 
-This project demonstrates the practical implementation of Continuous Compliance-as-Code and AI Regulatory Governance by transforming selected Governance, Risk and Compliance (GRC) activities into repeatable, automated and evidence-based processes.
+This report documents the implementation and validation of the GRC Automation and AI Regulatory Governance project. The project combines third-party risk management, compliance-as-code, enterprise AI governance, remediation tracking and evidence-based validation.
 
-The solution combines five major components:
+The original GRC capabilities have been extended through Task 3 with regulatory control mapping, OPA/Rego policy implementation, Python–OPA parity testing, FAIR-style risk quantification, SHA-256 evidence integrity and expanded automated testing.
 
-1. **Automated Third-Party Risk Management:** A Python-based vendor assessment engine that applies weighted risk scoring across eight security and governance domains, with critical-risk overrides for serious encryption, privacy and contractual failures.
-2. **Compliance-as-Code:** Automated Python rules that assess data protection, encryption, cross-border data transfers, backup resilience and Recovery Point Objective (RPO) requirements.
-3. **Enterprise AI Governance:** Three governance documents establishing AI oversight, risk assessment, privacy safeguards and acceptable-use requirements for generative AI and autonomous agents.
-4. **Remediation Tracking:** A consolidated register that records audit findings, corrective actions, priorities, ownership and target dates.
-5. **Empirical Validation:** Demonstration tests using three vendor profiles and structured compliance datasets to verify the implemented controls.
+### Key operational results
 
-The vendor risk engine assessed three demonstration vendors. SecureCloud Demonstration Ltd scored 88/100 and was approved. DataBridge Demonstration Ltd scored 84/100 but was rejected because of critical control failures, including unencrypted sensitive data at rest and a missing signed Data Processing Agreement. QuickServe Demonstration Ltd scored 68/100 and received conditional approval.
+**Third-Party Risk Management**
+- SecureCloud: 88/100 — Approved.
+- DataBridge: 84/100 — Rejected due to critical control issues, including missing encryption at rest and missing signed DPA evidence.
+- QuickServe: 68/100 — Conditional.
 
-The compliance auditor assessed eight assets and generated 32 backup findings: 29 PASS and 3 FAIL. Its data protection assessment generated 11 findings: 6 PASS, 4 FAIL and 1 REVIEW. The remediation register tracks eight findings, including outstanding and overdue corrective actions.
+**Data Protection**
+- 22 findings recorded: 6 PASS, 12 FAIL and 4 REVIEW.
+- Findings cover encryption, cross-border transfer safeguards, approvals and relevant personal-data processing controls.
 
-These results demonstrate the system's ability to identify control weaknesses, enforce critical-risk decisions and support prioritised remediation. The project establishes a practical foundation for continuous compliance monitoring, automated risk assessment and responsible AI governance.
+**Business Continuity and Disaster Recovery**
+- 8 assets assessed across 32 audit records.
+- 29 PASS and 3 FAIL.
+- Outstanding failures concern Customer Database RPO, offline/immutable backup for Security Monitoring and Logging, and the Public Website backup-copy requirement.
 
-The results are based on demonstration datasets. They are not evidence of independent certification or complete regulatory compliance. Organisational adoption would require validation against actual business systems, and appropriate management, legal, privacy and security review.
+**Remediation**
+- 14 findings are recorded: 7 Open and 7 Under Review.
+- Six Open findings are Critical or High priority.
+- Seven Open findings are overdue as at 9 December 2026.
+
+### Task 3 implementation results
+
+- 13 regulatory control mappings produced across ISO/IEC 27001:2022 Annex A, NDPA 2023 and NIST AI RMF 1.0.
+- OPA/Rego policy tests: 41/41 passed.
+- Python–OPA parity checks: 36/36 matched, with zero mismatches.
+- FAIR-style Monte Carlo simulation: 10,000 iterations, fixed seed 42 and five selected risk scenarios.
+- Evidence integrity: all 15 manifest-listed evidence files verified successfully.
+- Python regression testing: 102/102 tests passed across the five test areas.
+- GitHub Actions workflow extended locally to include the additional Python, OPA and parity validations.
+
+The FAIR outputs are model-based estimates derived from documented illustrative assumptions. They are not confirmed financial losses or historical incident probabilities. The project uses demonstration and assessment evidence; results should not be interpreted as proof of organisation-wide regulatory compliance.
+
+The updated GitHub Actions workflow has not yet been pushed to the remote repository or executed by GitHub Actions. Local validation results are therefore distinguished from remote CI results.
 
 ## 2. PROJECT OBJECTIVES
 
@@ -41,51 +63,49 @@ The objectives were to:
 
 ## 3. SYSTEM ARCHITECTURE
 
-The project is organised into four functional directories.
+The project is organised into functional components covering risk assessment, compliance auditing, AI governance, evidence, control mapping, policy evaluation, risk quantification and evidence integrity.
 
 ### 3.1 Third-Party Risk Management Engine
 
-Directory: `01_TPRM_Engine`
-
-Main components:
-
-- `tprm_risk_engine.py` — vendor scoring and decision engine.
-- `vendor_profiles/vendor_a.json` — compliant demonstration vendor.
-- `vendor_profiles/vendor_b_override.json` — critical-risk override demonstration.
-- `vendor_profiles/vendor_c.json` — medium-risk demonstration.
-- `vendor_risk_register.csv` — generated vendor assessment register.
-- `audit_summary.md` — generated assessment summary.
+`01_TPRM_Engine` contains the vendor risk engine, vendor profiles, vendor risk register and related validation artefacts. It applies weighted assessment criteria and critical-risk overrides to support vendor decisions.
 
 ### 3.2 Compliance-as-Code Auditor
 
-Directory: `02_Compliance_Auditor`
-
-Main components:
-
-- `compliance_auditor.py` — automated compliance rules and audit execution.
-- `backup_manifest_test.csv` — backup configuration test data.
-- `data_protection_test.csv` — data protection test data.
-
-The auditor evaluates backup resilience, RPO requirements, encryption, cross-border transfers and remediation status.
+`02_Compliance_Auditor` contains the Python compliance auditor and its tests. It evaluates relevant data-protection and business-continuity controls, records findings and supports remediation tracking.
 
 ### 3.3 AI Governance
 
-Directory: `03_AI_Governance`
-
-Policy documents:
-
-- `01_Enterprise_AI_Governance_Policy.md`
-- `02_AI_Risk_Assessment_Questionnaire.md`
-- `03_AI_Privacy_and_Acceptable_Use_Controls.md`
-
-These documents establish governance, risk assessment, privacy safeguards, acceptable-use requirements, autonomous-agent restrictions, monitoring and policy review.
+`03_AI_Governance` contains the enterprise AI governance policy, AI risk assessment questionnaire and AI privacy and acceptable-use controls, together with the AI risk-scoring implementation.
 
 ### 3.4 Validation Evidence
 
-Directory: `04_Validation_Evidence`
+`04_Validation_Evidence` contains audit exports, vendor evidence, backup and data-protection results, remediation records, summaries and supporting validation artefacts.
 
-This directory contains generated audit exports, vendor assessment evidence, screenshots, remediation records and validation summaries.
+### 3.5 Regulatory Control Mapping
 
+`05_Control_Mapping` contains:
+- `controls_map.yaml` — structured control mapping.
+- `control_gap_report.md` — mapping gaps and automation limitations.
+- `control_traceability_matrix.csv` and `control_traceability_matrix.md` — control traceability outputs.
+- `generate_control_matrix.py` — matrix-generation utility.
+
+The mapping covers 13 project controls across ISO/IEC 27001:2022 Annex A, NDPA 2023 and NIST AI RMF 1.0.
+
+### 3.6 OPA/Rego Policy Layer
+
+`06_OPA_Rego` contains the Rego policy implementation, policy tests and `parity_check.py`. This layer provides policy evaluation alongside the Python compliance logic and supports comparison of corresponding results.
+
+### 3.7 FAIR Risk Quantification
+
+`07_FAIR_Risk_Quantification` contains the Monte Carlo simulation, documented model assumptions, risk summary results, loss-exceedance data, chart and automated tests.
+
+### 3.8 Evidence Integrity
+
+`08_Evidence_Integrity` contains the SHA-256 evidence-integrity utility, evidence manifest, usage documentation and automated tests. It supports verification that selected evidence files match their recorded hashes.
+
+### 3.9 Continuous Integration
+
+`.github/workflows/grc-validation.yml` contains the GitHub Actions workflow. The locally updated workflow includes Python regression suites, OPA syntax and policy tests, and Python–OPA parity validation. Remote execution remains pending authorised publication of the changes.
 
 ## 4. AUTOMATED THIRD-PARTY RISK MANAGEMENT
 
@@ -178,23 +198,20 @@ The rules are intended to support the organisation's obligations under the Niger
 
 ### 5.2 Data Protection Validation Results
 
-Five systems were assessed, producing eleven findings.
+The current `Data_Protection_Audit_Evidence.csv` export contains 22 findings:
 
 | Result | Count |
 |---|---:|
 | PASS | 6 |
-| FAIL | 4 |
-| REVIEW | 1 |
-| **Total** | **11** |
+| FAIL | 12 |
+| REVIEW | 4 |
+| **Total** | **22** |
 
-Identified issues included:
+The findings cover data-protection control areas including encryption at rest, encryption in transit, cross-border transfer safeguards, transfer approvals and the handling of Nigerian personal data and sensitive personal data where applicable.
 
-- Payment Processing System: encryption in transit failure.
-- Employee Records: encryption at rest failure.
-- Cloud Analytics Platform: cross-border transfer safeguards and approval failures.
-- Public Website: review required because sensitive-data applicability was not established.
+The results indicate that several controls require remediation or further assessment. REVIEW findings should not be treated as passed controls, and unresolved findings should remain visible in the remediation process.
 
-These results are recorded in `Data_Protection_Audit_Evidence.csv`.
+DataBridge-related findings are represented in the remediation register as pending assessment or under review where the available evidence does not support a final closure decision.
 
 ### 5.3 BCDR 3-2-1 and RPO Validation
 
@@ -221,33 +238,43 @@ Three identified failures were:
 2. Security Monitoring and Logging: no offline or immutable backup documented.
 3. Public Website: fewer than three backup copies documented.
 
-The latest recorded BCDR export is `BCDR_Backup_Audit_20261119_091455.csv`.
+The latest recorded BCDR export is `BCDR_Backup_Audit_20261201_065632.csv`.
 
 ### 5.4 Remediation Tracking
 
-The remediation register combines the BCDR and data-protection findings.
+The remediation register `04_Validation_Evidence/GRC_Remediation_Register.csv` contains 14 findings.
 
-The latest recorded tracking summary reports:
+**Current status**
 
-- Total findings: 8.
-- Open: 7.
-- Under Review: 1.
-- Critical: 1.
-- High: 5.
-- Medium: 1.
-- Review: 1.
-- Outstanding findings: 8.
-- Outstanding Critical/High findings: 6.
-- Overdue findings: 1.
+| Status | Count |
+|---|---:|
+| Open | 7 |
+| Under Review | 7 |
+| **Total** | **14** |
 
-The overdue demonstration item is BCDR-002, relating to Security Monitoring and Logging.
+**Priority classification**
 
-The register and tracking summary are:
+| Priority | Count |
+|---|---:|
+| Critical | 1 |
+| High | 5 |
+| Medium | 1 |
+| Review | 1 |
+| Pending Assessment | 6 |
+| **Total** | **14** |
 
-- `GRC_Remediation_Register.csv`
-- `Remediation_Tracking_Summary.txt`
+There are six Open Critical/High findings. As at 9 December 2026, all seven Open findings have passed their recorded target dates:
 
-The dates in the demonstration remediation register are test tracking dates, not confirmed organisational commitments.
+- BCDR-001 — Customer Database RPO.
+- BCDR-002 — Security Monitoring and Logging offline/immutable backup.
+- BCDR-003 — Public Website backup-copy requirement.
+- DP-001 — Payment Processing encryption in transit.
+- DP-002 — Employee Records encryption at rest.
+- DP-003 and DP-004 — Cloud Analytics transfer safeguards and approval.
+
+The six Pending Assessment items relate to DataBridge demonstration-system findings and remain subject to evidence review. Under Review does not mean remediated or approved.
+
+Target dates are tracking dates in the project register and should not be interpreted as confirmed organisational commitments. Findings should only be closed when appropriate corrective-action evidence has been reviewed.
 
 ## 6. ENTERPRISE AI GOVERNANCE
 
@@ -302,74 +329,117 @@ The policies support alignment with NDPA requirements and NIST AI RMF 1.0.
 
 ## 7. VALIDATION AND TESTING APPROACH
 
-The project used sample vendor JSON profiles and CSV-based compliance datasets to test the implemented controls.
+Validation was performed locally using the project Python environment and OPA 1.23.0. The following results represent the latest recorded local validation.
 
-### 7.1 Vendor Risk Engine
+### 7.1 Python Regression Tests
 
-Execution from the `02_Compliance_Auditor` directory:
+| Test area | Tests | Result |
+|---|---:|---|
+| TPRM Engine | 23 | PASS |
+| Compliance Auditor and Remediation Sync | 51 | PASS |
+| AI Governance | 11 | PASS |
+| FAIR Risk Quantification | 8 | PASS |
+| Evidence Integrity | 9 | PASS |
+| **Total** | **102** | **ALL PASS** |
 
-`py ..\01_TPRM_Engine\tprm_risk_engine.py`
+The 17 additional tests comprise eight FAIR tests and nine evidence-integrity tests.
 
-Expected validation scenarios:
+### 7.2 OPA/Rego Validation
 
-- A compliant vendor is approved.
-- A high-scoring vendor with critical control failures is rejected.
-- A medium-risk vendor receives conditional approval.
+- OPA policy syntax check: `opa check 06_OPA_Rego/grc_policies.rego` — passed.
+- OPA policy tests: `opa test 06_OPA_Rego -v` — 41/41 passed.
+- Python–OPA parity: 36/36 checks matched, with zero mismatches.
 
-### 7.2 Compliance Auditor
+### 7.3 FAIR Simulation Validation
 
-Execution from the `02_Compliance_Auditor` directory:
+The FAIR-style Monte Carlo implementation was executed with 10,000 iterations, fixed random seed 42 and five selected risk scenarios. The implementation generated the risk summary results, loss-exceedance CSV and PNG chart. The assumptions are documented separately and are illustrative rather than verified historical loss data.
 
-`py .\compliance_auditor.py`
+### 7.4 Evidence Integrity Validation
 
-The auditor executes the backup, data-protection and remediation checks against the configured test datasets and evidence register.
+The SHA-256 verification process checked 15 manifest-listed evidence files. The recorded validation result was 15 PASS and 0 FAIL. A controlled tamper test using a temporary copy confirmed that a modified file produces a hash mismatch; the original evidence files were not modified.
 
-### 7.3 Code Validation
+### 7.5 GitHub Actions Integration Status
 
-The Python auditor was syntax-checked using:
+The workflow at `.github/workflows/grc-validation.yml` has been updated locally to run the five Python test areas, OPA syntax validation, OPA policy tests and Python–OPA parity checks.
 
-`py -m py_compile .\compliance_auditor.py`
-
-No syntax errors were reported during the recorded validation.
+The local workflow structure and required paths were inspected, and `git diff --check` reported no whitespace errors. An independent YAML parser was not available during the local review. The updated workflow has not been pushed to GitHub and has not yet been executed remotely. Therefore, successful local validation must not be represented as a successful GitHub Actions run.
 
 ## 8. EVIDENCE AND PROJECT OUTPUTS
 
-The following evidence is retained in `04_Validation_Evidence`:
+The repository contains the following principal evidence and Task 3 deliverables.
 
-| Evidence | Purpose |
-|---|---|
-| `01_TPRM_Engine_Validation.png.png` | Vendor engine validation screenshot |
-| `02_TPRM_Audit_Summary.png.png` | TPRM audit summary screenshot |
-| `03_Vendor_Risk_Register.csv` | Vendor risk register export |
-| `04_TPRM_Vendor_Register_Output.png` | Vendor register output screenshot |
-| `BCDR_Validation_Summary.txt` | Backup compliance validation |
-| `BCDR_Backup_Audit_20261119_091455.csv` | Latest recorded BCDR audit export |
-| `Data_Protection_Audit_Evidence.csv` | Data-protection audit results |
-| `GRC_Remediation_Register.csv` | Consolidated remediation register |
-| `Remediation_Tracking_Summary.txt` | Remediation status summary |
+### 8.1 Existing GRC Evidence
 
-Earlier audit exports and screenshots are retained as historical evidence.
+- `01_TPRM_Engine/vendor_risk_register.csv` — vendor assessment register.
+- `04_Validation_Evidence/BCDR_Backup_Audit_20261201_065632.csv` — current BCDR validation export.
+- `04_Validation_Evidence/Data_Protection_Audit_Evidence.csv` — data-protection validation findings.
+- `04_Validation_Evidence/GRC_Remediation_Register.csv` — remediation register.
+- `04_Validation_Evidence/Remediation_Tracking_Summary.txt` — remediation summary.
+- Supporting vendor profiles, audit summaries, evidence exports and validation artefacts.
+
+### 8.2 Regulatory Control Mapping
+
+- `05_Control_Mapping/controls_map.yaml`
+- `05_Control_Mapping/control_gap_report.md`
+- `05_Control_Mapping/control_traceability_matrix.csv`
+- `05_Control_Mapping/control_traceability_matrix.md`
+- `05_Control_Mapping/generate_control_matrix.py`
+
+### 8.3 OPA/Rego and Parity
+
+- `06_OPA_Rego/grc_policies.rego`
+- `06_OPA_Rego/grc_policies_test.rego`
+- `06_OPA_Rego/parity_check.py`
+
+### 8.4 FAIR Risk Quantification
+
+- `07_FAIR_Risk_Quantification/fair_monte_carlo.py`
+- `07_FAIR_Risk_Quantification/risk_model_assumptions.md`
+- `07_FAIR_Risk_Quantification/risk_simulation_results.csv`
+- `07_FAIR_Risk_Quantification/loss_exceedance.csv`
+- `07_FAIR_Risk_Quantification/loss_exceedance.png`
+- `07_FAIR_Risk_Quantification/test_fair_monte_carlo.py`
+
+### 8.5 Evidence Integrity
+
+- `08_Evidence_Integrity/evidence_integrity.py`
+- `08_Evidence_Integrity/evidence_integrity_manifest.json`
+- `08_Evidence_Integrity/README.md`
+- `08_Evidence_Integrity/test_evidence_integrity.py`
+
+The evidence-integrity manifest records SHA-256 hashes for 15 selected evidence files. The manifest itself is excluded from its own hash list to avoid circular verification. It must be protected separately because a party able to alter both an evidence file and its manifest entry could otherwise replace the recorded hash.
 
 ## 9. LIMITATIONS AND FURTHER IMPROVEMENTS
 
-The current implementation is a working demonstration, with the following limitations and recommended next steps:
+1. **Demonstration evidence:** Vendor and audit datasets are project demonstration or assessment evidence. They do not establish that every organisational system has been assessed.
 
-1. **Input formats:** The vendor engine currently uses JSON profiles. YAML ingestion remains a future enhancement.
-2. **Export naming:** The generated audit files contain audit timestamps, but the current output filenames are fixed. Timestamped filenames should be added to support retaining multiple independent runs.
-3. **Policy engine:** Compliance guardrails are implemented in Python rather than OPA/Rego. Rego integration could be considered for a future policy-as-code deployment.
-4. **Test data:** The results are based on demonstration datasets and should be replaced with verified organisational records before operational use.
-5. **Regulatory review:** The policies and rules should be reviewed by qualified legal, privacy and compliance personnel before formal adoption.
-6. **Operational deployment:** Production use would require access controls, protected audit storage, change management, scheduled execution and monitoring.
+2. **Regulatory mapping:** The 13 mapped controls provide traceability for the selected project controls. They are not a complete certification or framework-wide legal compliance assessment.
+
+3. **Legal confirmation of transfer jurisdictions:** The approved adequacy-jurisdiction list remains empty pending formal legal confirmation. Transfer decisions must not assume a jurisdiction is approved without that confirmation and the required safeguards.
+
+4. **RTO and BIA:** RTO enforcement remains pending Business Impact Analysis approval. Existing RPO checks do not establish that RTO requirements have been approved or met.
+
+5. **FAIR assumptions:** The Monte Carlo model uses documented illustrative assumptions for event frequency, vulnerability and loss magnitude. Outputs are scenario estimates, not confirmed financial exposure, actuarial forecasts or historical incident probabilities.
+
+6. **Evidence integrity:** SHA-256 checks detect changes relative to the recorded manifest. They do not independently establish evidence authenticity or protect a manifest that can be altered by an unauthorised party. The manifest should be stored and access-controlled separately.
+
+7. **Policy implementation:** OPA/Rego policies have been implemented and tested, with 41 policy tests passing and 36 Python–OPA parity checks matching. Legal and business owners must still confirm policy assumptions and control applicability.
+
+8. **Continuous integration:** The GitHub Actions workflow has been extended and checked locally. Remote GitHub Actions execution remains pending authorised publication of the workflow and Task 3 files.
+
+9. **Operational deployment:** Production adoption requires ownership, access control, approved operating procedures, monitoring, evidence retention and formal acceptance by the relevant business, security, privacy and legal stakeholders.
 
 ## 10. CONCLUSION
 
-The project demonstrates a practical implementation of Continuous Compliance-as-Code and AI Regulatory Governance.
+The GRC Automation and AI Regulatory Governance project has established an integrated foundation for vendor risk assessment, compliance validation, AI governance, remediation tracking and evidence-based control monitoring.
 
-The vendor risk engine automates weighted assessments and critical-risk overrides. The compliance auditor evaluates backup resilience, encryption, cross-border transfer safeguards and remediation status. The AI governance documents establish a structured framework for responsible use of generative AI and autonomous agents.
+Task 3 extends this foundation through 13 regulatory control mappings, OPA/Rego policy evaluation, Python–OPA parity validation, FAIR-style Monte Carlo risk quantification, SHA-256 evidence integrity and 17 additional automated tests.
 
-The validation results demonstrate both successful control checks and meaningful control failures. The remediation register provides a basis for prioritising and tracking corrective actions.
+The latest local validation recorded 102/102 Python tests passing, 41/41 OPA tests passing, 36/36 Python–OPA parity checks matching and 15/15 evidence-integrity manifest entries passing.
 
-The implementation provides a foundation for extending GRC activities towards continuous, measurable and evidence-based compliance.
+The project also retains visibility of unresolved data-protection, BCDR and vendor findings rather than treating review or pending-assessment items as closed. Legal confirmation of transfer jurisdictions, BIA approval for RTO enforcement, protection of the evidence manifest and review of illustrative FAIR assumptions remain important limitations.
+
+The updated CI workflow is prepared locally, but remote GitHub publication and execution remain outstanding. Final completion therefore depends on report and repository quality assurance, followed by authorised publication and verification of the remote workflow.
 
 ---
 

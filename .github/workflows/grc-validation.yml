@@ -29,3 +29,23 @@ jobs:
 
       - name: Test AI governance scoring
         run: python -m unittest discover -s 03_AI_Governance -p "test_*.py"
+
+      - name: Test FAIR risk quantification
+        run: python -m unittest discover -s 07_FAIR_Risk_Quantification -p "test_*.py"
+
+      - name: Test evidence integrity
+        run: python -m unittest discover -s 08_Evidence_Integrity -p "test_*.py"
+
+      - name: Set up OPA
+        uses: open-policy-agent/setup-opa@v2
+        with:
+          version: "1.23.0"
+
+      - name: Check OPA policy syntax
+        run: opa check 06_OPA_Rego/grc_policies.rego
+
+      - name: Test OPA policies
+        run: opa test 06_OPA_Rego -v
+
+      - name: Check Python-OPA parity
+        run: python 06_OPA_Rego/parity_check.py
